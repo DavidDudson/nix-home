@@ -38,7 +38,7 @@ configuration.nix              ← Entry point (imports only, no config)
     │   ├── git.nix           ← Simple configs (single .nix file)
     │   ├── zsh/              ← Programs with config files use directories
     │   │   ├── default.nix   ← Nix module
-    │   │   └── zshrc         ← Config file
+    │   │   └── zshrc.zsh     ← Config file
     │   ├── zed/
     │   │   ├── default.nix
     │   │   └── settings.json
@@ -86,7 +86,7 @@ configuration.nix              ← Entry point (imports only, no config)
   files alongside it
   (e.g. `home/programs/zed/default.nix` + `settings.json`)
 - Use the real file extension for config files
-  (`.json`, `.kdl`, `.lua`, `.conf`, `.sh`)
+  (`.json`, `.kdl`, `.lua`, `.zsh`, `.conf`, `.sh`)
 - Simple programs with no config files can stay as a single `.nix` file
 
 **DON'T**:

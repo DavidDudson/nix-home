@@ -17,8 +17,6 @@ _:
       extended = true;
     };
 
-    # Prompt comes from starship; zoxide, direnv and carapace hook in through
-    # their own home-manager zsh integrations.
     shellAliases = {
       ga = "git add";
       gc = "git commit";
@@ -28,12 +26,12 @@ _:
       gst = "git status";
     };
 
-    initContent = builtins.readFile ./zshrc;
+    initContent = builtins.readFile ./zshrc.zsh;
   };
 
   home.sessionVariables = {
     EDITOR = "hx";
-    # Build from GitHub main, not a local checkout. Test a branch with `nh os test .` from its worktree.
+    # Build from GitHub main, not a local checkout.
     NH_FLAKE = "git+ssh://git@github.com/DavidDudson/nix-home";
   };
 
