@@ -121,9 +121,44 @@ let
       allow = [
         "Bash(sudo nixos-rebuild switch)"
         "Bash(sudo nixos-rebuild switch --upgrade)"
+        # Read-only inspection. ls and plain git status/log/diff are already
+        # built-in read-only, so they are not listed. Flags that execute or
+        # write are denied below.
+        "Bash(bat *)"
+        "Bash(eza *)"
+        "Bash(fd *)"
+        "Bash(rg *)"
+        "Bash(git branch)"
+        "Bash(git branch --show-current)"
+        "Bash(git branch --list *)"
+        "Bash(git branch -a)"
+        "Bash(git branch -r)"
+        "Bash(git branch -vv)"
+        "Bash(git fetch origin)"
+        "Bash(git fetch origin *)"
+        "Bash(gh issue view *)"
+        "Bash(gh issue list *)"
+        "Bash(gh pr checks *)"
+        "Bash(gh pr diff *)"
+        "Bash(gh pr list *)"
+        "Bash(gh pr view *)"
+        "Bash(gh run list *)"
+        "Bash(gh run view *)"
+        "Bash(overbridge history *)"
+        "Bash(overbridge pr-checks *)"
+        "Bash(overbridge status *)"
+        "Bash(overbridge whoami *)"
       ];
       deny = [
         "Bash(sudo *)"
+        # Allowed tools whose flags run programs or write files.
+        "Bash(bat * --pager*)"
+        "Bash(fd * -x *)"
+        "Bash(fd * -X *)"
+        "Bash(fd * --exec*)"
+        "Bash(rg * --pre*)"
+        "Bash(git fetch * --upload-pack*)"
+        "Bash(git fetch * -u *)"
       ];
     };
   };
