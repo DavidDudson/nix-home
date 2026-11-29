@@ -121,6 +121,33 @@ let
       allow = [
         "Bash(sudo nixos-rebuild switch)"
         "Bash(sudo nixos-rebuild switch --upgrade)"
+        # Read-only inspection: the repeated commands that dominated
+        # permission-prompt wait in overbridge history.
+        "Bash(bat *)"
+        "Bash(fd *)"
+        "Bash(eza *)"
+        "Bash(ls *)"
+        "Bash(rg *)"
+        "Bash(git branch *)"
+        "Bash(git diff *)"
+        "Bash(git fetch *)"
+        "Bash(git log *)"
+        "Bash(git rev-parse *)"
+        "Bash(git status *)"
+        "Bash(gh issue view *)"
+        "Bash(gh issue list *)"
+        "Bash(gh pr checks *)"
+        "Bash(gh pr diff *)"
+        "Bash(gh pr list *)"
+        "Bash(gh pr view *)"
+        "Bash(gh run list *)"
+        "Bash(gh run view *)"
+        "Bash(jq *)"
+        "Bash(overbridge check *)"
+        "Bash(overbridge history *)"
+        "Bash(overbridge pr-checks *)"
+        "Bash(overbridge status *)"
+        "Bash(overbridge whoami *)"
       ];
       deny = [
         "Bash(sudo *)"

@@ -41,6 +41,22 @@ instead of the traditional POSIX equivalents:
 | fuzzy search | `fzf`          | Pipe any list through for fuzzy selection |
 | git UI       | `lazygit`      | Terminal UI for git operations            |
 
+## Tool Discipline
+
+Usage history shows these waste time and prompts:
+
+- Read files with the Read tool and edit with Edit, never
+  `cat`, `sed -n`, `head` or `tail` through Bash.
+- Parse JSON with `jq`, not `python3` one-liners.
+- Run tests, lint, typecheck and build through
+  `overbridge check <repo> -- <cmd>`, never bare `nx`,
+  `vitest`, `tsc` or `bun test`. Scope to the changed
+  files first; about half of bare runs failed and were
+  rerun, so run the narrowest check before the wide one.
+- Do not wrap slow commands in `for` loops or `sleep`
+  polls. Queue each as its own check, or use Monitor or
+  `gh pr checks --watch` once.
+
 ## Communication Style
 
 - Treat the user as an expert. Keep answers simple and concise.
