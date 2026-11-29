@@ -30,9 +30,9 @@ Accept any of:
 
 ### Step 1 — Get the diff
 
-Prefer `nvd` (Nix Version Diff). Run via Nushell:
+Prefer `nvd` (Nix Version Diff). Run it like this:
 
-```nu
+```sh
 nix run nixpkgs#nvd -- diff \
   /nix/var/nix/profiles/system-{from}-link \
   /nix/var/nix/profiles/system-{to}-link
@@ -40,8 +40,7 @@ nix run nixpkgs#nvd -- diff \
 
 Default `from` / `to`: pick two highest `system-N-link` numbers under
 `/nix/var/nix/profiles/`. Use
-`ls /nix/var/nix/profiles/ | where name =~ 'system-\d+-link'` then sort
-numerically.
+`ls /nix/var/nix/profiles/ | rg 'system-\d+-link' | sort -V` to list them.
 
 If `nvd` is not on PATH, `nix run nixpkgs#nvd` works on any NixOS host.
 
@@ -129,7 +128,6 @@ them — name plus version delta only, no summary.
 - Don't fetch 50 changelogs in serial. Cap at ~15 fetches; for the
   rest, list version delta only with a note that summaries were
   skipped for brevity.
-- Nushell syntax for any commands suggested to the user.
 
 ## Boundaries
 

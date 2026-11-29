@@ -17,11 +17,8 @@
 
 ## Shell
 
-The user's shell is **Nushell**, not bash/zsh. When
-suggesting commands for the user to run, always use
-Nushell syntax. Do not recommend bash commands — pipes,
-redirects, loops, and variable syntax all differ in
-Nushell.
+The user's shell is **zsh** (with starship).
+Commands handed to the user may use POSIX/zsh syntax.
 
 ## Prefer Modern CLI Tools
 
