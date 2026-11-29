@@ -43,19 +43,22 @@ instead of the traditional POSIX equivalents:
 
 ## Tool Discipline
 
-Usage history shows these waste time and prompts:
-
 - Read files with the Read tool and edit with Edit, never
-  `cat`, `sed -n`, `head` or `tail` through Bash.
+  `cat`, `bat`, `sed -n`, `head` or `tail` through Bash.
+  (`bat` in the table above is for commands you give the
+  user.)
 - Parse JSON with `jq`, not `python3` one-liners.
-- Run tests, lint, typecheck and build through
-  `overbridge check <repo> -- <cmd>`, never bare `nx`,
-  `vitest`, `tsc` or `bun test`. Scope to the changed
-  files first; about half of bare runs failed and were
-  rerun, so run the narrowest check before the wide one.
+- In overbridge workspaces, run tests, lint, typecheck and
+  build through `overbridge check <repo> -- <cmd>`, never
+  bare `nx`, `vitest`, `tsc` or `bun test`. A repo's own
+  CLAUDE.md wins where it names a different command (for
+  example `nh os test .`). Run the narrowest scoped check
+  before the wide one.
 - Do not wrap slow commands in `for` loops or `sleep`
-  polls. Queue each as its own check, or use Monitor or
-  `gh pr checks --watch` once.
+  polls. Queue each as its own check, or use Monitor with
+  a bounded loop over `overbridge pr-checks`. Never block
+  on `gh pr checks --watch`: a check waiting on approval
+  never settles.
 
 ## Communication Style
 

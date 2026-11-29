@@ -121,19 +121,21 @@ let
       allow = [
         "Bash(sudo nixos-rebuild switch)"
         "Bash(sudo nixos-rebuild switch --upgrade)"
-        # Read-only inspection: the repeated commands that dominated
-        # permission-prompt wait in overbridge history.
+        # Read-only inspection. ls and plain git status/log/diff are already
+        # built-in read-only, so they are not listed. Flags that execute or
+        # write are denied below.
         "Bash(bat *)"
-        "Bash(fd *)"
         "Bash(eza *)"
-        "Bash(ls *)"
+        "Bash(fd *)"
         "Bash(rg *)"
-        "Bash(git branch *)"
-        "Bash(git diff *)"
-        "Bash(git fetch *)"
-        "Bash(git log *)"
-        "Bash(git rev-parse *)"
-        "Bash(git status *)"
+        "Bash(git branch)"
+        "Bash(git branch --show-current)"
+        "Bash(git branch --list *)"
+        "Bash(git branch -a)"
+        "Bash(git branch -r)"
+        "Bash(git branch -vv)"
+        "Bash(git fetch origin)"
+        "Bash(git fetch origin *)"
         "Bash(gh issue view *)"
         "Bash(gh issue list *)"
         "Bash(gh pr checks *)"
@@ -142,8 +144,6 @@ let
         "Bash(gh pr view *)"
         "Bash(gh run list *)"
         "Bash(gh run view *)"
-        "Bash(jq *)"
-        "Bash(overbridge check *)"
         "Bash(overbridge history *)"
         "Bash(overbridge pr-checks *)"
         "Bash(overbridge status *)"
@@ -151,6 +151,14 @@ let
       ];
       deny = [
         "Bash(sudo *)"
+        # Allowed tools whose flags run programs or write files.
+        "Bash(bat * --pager*)"
+        "Bash(fd * -x *)"
+        "Bash(fd * -X *)"
+        "Bash(fd * --exec*)"
+        "Bash(rg * --pre*)"
+        "Bash(git fetch * --upload-pack*)"
+        "Bash(git fetch * -u *)"
       ];
     };
   };
