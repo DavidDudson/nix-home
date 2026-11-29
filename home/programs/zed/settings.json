@@ -5,7 +5,6 @@
     "cargo-tom": true,
     "wgsl-wesl": true,
     "basher": true,
-    "nu": true,
     "kdl": true,
     "markdownlint": true,
     "prettier": true,

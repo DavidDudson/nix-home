@@ -36,10 +36,9 @@ configuration.nix              ← Entry point (imports only, no config)
 └── home/                      ← User-level configuration (Home Manager)
     ├── programs/             ← User program configs
     │   ├── git.nix           ← Simple configs (single .nix file)
-    │   ├── nushell/          ← Programs with config files use directories
+    │   ├── zsh/              ← Programs with config files use directories
     │   │   ├── default.nix   ← Nix module
-    │   │   ├── config.nu     ← Config file (real file extension)
-    │   │   └── env.nu
+    │   │   └── zshrc         ← Config file
     │   ├── zed/
     │   │   ├── default.nix
     │   │   └── settings.json
@@ -87,7 +86,7 @@ configuration.nix              ← Entry point (imports only, no config)
   files alongside it
   (e.g. `home/programs/zed/default.nix` + `settings.json`)
 - Use the real file extension for config files
-  (`.json`, `.kdl`, `.nu`, `.conf`, `.sh`)
+  (`.json`, `.kdl`, `.lua`, `.conf`, `.sh`)
 - Simple programs with no config files can stay as a single `.nix` file
 
 **DON'T**:
@@ -165,9 +164,9 @@ nix flake update overbridge
 
 ### Shell Environment
 
-- **Default shell**: Nushell
+- **Default shell**: zsh
 - **Prompt**: Starship
-- **Completions**: Carapace
+- **Completions**: zsh + Carapace
 
 ### Desktop Environment
 

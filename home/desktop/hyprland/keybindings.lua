@@ -1,6 +1,6 @@
 local mainMod    = "SUPER"
 local terminal   = "ghostty"
-local fileMgr    = "ghostty -e nu -c yazi"
+local fileMgr    = "ghostty -e yazi"
 
 -- App launching
 hl.bind(mainMod .. " + RETURN",       hl.dsp.exec_cmd(terminal))

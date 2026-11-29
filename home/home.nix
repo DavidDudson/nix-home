@@ -8,7 +8,7 @@
     ./programs/git
     ./programs/gh.nix
     ./programs/shell.nix
-    ./programs/nushell
+    ./programs/zsh
     ./programs/starship.nix
     ./programs/zoxide.nix
     ./programs/carapace.nix
