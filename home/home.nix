@@ -8,14 +8,15 @@
     ./programs/git
     ./programs/gh.nix
     ./programs/shell.nix
-    ./programs/nushell
+    ./programs/zsh
     ./programs/starship.nix
     ./programs/zoxide.nix
     ./programs/carapace.nix
     ./programs/direnv.nix
     ./programs/ghostty.nix
     ./programs/claude-popout.nix
-    ./programs/zellij
+    ./programs/tmux
+    ./programs/overbridge
     ./programs/helix.nix
     ./programs/zed
     ./programs/yazi.nix

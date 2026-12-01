@@ -27,8 +27,6 @@ below from that worktree. The upgrade reaches `main` through a PR.
   tell them to prefix it with a bang so the output lands in the session.
 - **Build, don't activate.** Everything up to activation is safe and
   reversible. Do all of it before asking for anything.
-- Nushell is the shell. Any command handed to the user must be Nushell
-  syntax.
 - Read-only until proven necessary. Do not delete generations, do not
   `git checkout --`, do not stash the user's work.
 
@@ -182,7 +180,7 @@ If space is the problem, hand the user the command below. It is
 destructive, so state plainly that it deletes old generations and their
 rollback targets:
 
-```nu
+```sh
 nh clean all --keep 3 --keep-since 7d
 ```
 
@@ -246,7 +244,7 @@ of it:
 
 ```sh
 rg -i "linux|nvidia|mesa|systemd|glibc|gcc|hyprland|aquamarine|python3 \
-|nushell|pipewire|firefox|chromium|zed|ollama|vicinae" /tmp/nvd.out
+|pipewire|firefox|chromium|zed|ollama|vicinae" /tmp/nvd.out
 ```
 
 Fetch release notes for the high impact bumps. Delegate to a subagent to
@@ -258,8 +256,8 @@ content.
 noise. The value is knowing whether _this_ machine is exposed. Checks
 worth running:
 
-- Login shell (Nushell) breaking syntax changes: grep
-  `home/programs/nushell/*.nu` for the affected constructs.
+- Login shell (zsh) changes: grep `home/programs/zsh/` for the
+  affected constructs.
 - Hyprland Lua config changes: grep `home/desktop/hyprland/*.lua`.
 - Any deprecated NixOS option named in a release note: grep `modules/`.
 
@@ -282,19 +280,19 @@ Rationale to give the user: activating a new driver under a live session
 leaves the old kernel module loaded, so userspace and kernel module
 versions diverge until reboot. `boot` skips that window entirely.
 
-```nu
-cd WORKTREE; nh os boot .
+```sh
+cd WORKTREE && nh os boot .
 ```
 
-```nu
+```sh
 sudo reboot
 ```
 
 Use **`nh os switch`** when the diff is userspace only: apps, CLI tools,
 and libraries with no kernel or compositor involvement.
 
-```nu
-cd WORKTREE; nh os switch .
+```sh
+cd WORKTREE && nh os switch .
 ```
 
 Always name the tradeoff of the option you did not pick.

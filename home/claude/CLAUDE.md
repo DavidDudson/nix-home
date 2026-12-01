@@ -17,11 +17,8 @@
 
 ## Shell
 
-The user's shell is **Nushell**, not bash/zsh. When
-suggesting commands for the user to run, always use
-Nushell syntax. Do not recommend bash commands — pipes,
-redirects, loops, and variable syntax all differ in
-Nushell.
+The user's shell is **zsh** (with starship).
+Commands handed to the user may use POSIX/zsh syntax.
 
 ## Prefer Modern CLI Tools
 
@@ -40,6 +37,25 @@ instead of the traditional POSIX equivalents:
 | `make`       | `just`         | Simple task runner for project commands   |
 | fuzzy search | `fzf`          | Pipe any list through for fuzzy selection |
 | git UI       | `lazygit`      | Terminal UI for git operations            |
+
+## Tool Discipline
+
+- Read files with the Read tool and edit with Edit, never
+  `cat`, `bat`, `sed -n`, `head` or `tail` through Bash.
+  (`bat` in the table above is for commands you give the
+  user.)
+- Parse JSON with `jq`, not `python3` one-liners.
+- In overbridge workspaces, run tests, lint, typecheck and
+  build through `overbridge check <repo> -- <cmd>`, never
+  bare `nx`, `vitest`, `tsc` or `bun test`. A repo's own
+  CLAUDE.md wins where it names a different command (for
+  example `nh os test .`). Run the narrowest scoped check
+  before the wide one.
+- Do not wrap slow commands in `for` loops or `sleep`
+  polls. Queue each as its own check, or use Monitor with
+  a bounded loop over `overbridge pr-checks`. Never block
+  on `gh pr checks --watch`: a check waiting on approval
+  never settles.
 
 ## Communication Style
 

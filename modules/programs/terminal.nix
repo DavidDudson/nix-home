@@ -4,14 +4,12 @@
 }:
 
 {
-  users.defaultUserShell = pkgs.nushell;
+  programs.zsh.enable = true;
+  users.defaultUserShell = pkgs.zsh;
 
   environment.systemPackages = with pkgs; [
     # Terminal Emulators
     rio
-
-    # Terminal Multiplexers
-    zellij
 
     # Shell & Prompt
     starship
