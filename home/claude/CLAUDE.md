@@ -57,6 +57,23 @@ instead of the traditional POSIX equivalents:
   on `gh pr checks --watch`: a check waiting on approval
   never settles.
 
+## Testing
+
+- Test behaviour that fails on a real regression, ranked
+  by risk, not coverage. Assert outputs, not internals.
+- Prefer real code and injected fakes. Mock only the
+  process boundary (network, clock, filesystem) and say
+  why. No snapshots beyond a small inline one.
+- Expected values are literals, never computed by the code
+  under test. Many inputs: one table-driven test.
+  Setup repeated 3 times becomes a builder or helper.
+- Deterministic: no sleeps, wall clock or unseeded random.
+- Colocate with the unit; short behaviour names. Extend an
+  existing test before adding a file; stay under 2x the
+  source's lines and 2 s per spec.
+- Run the spec and see it fail when you break the
+  behaviour. Never weaken a test or threshold to go green.
+
 ## Communication Style
 
 - Treat the user as an expert. Keep answers simple and concise.
