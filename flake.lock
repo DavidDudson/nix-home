@@ -80,11 +80,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797027810,
-        "narHash": "sha256-ywgoAcOdTFCqreHgLHlK4C0sa3ElZ1MIowOesqzezH4=",
+        "lastModified": 1797028426,
+        "narHash": "sha256-yibDzuNa9y+Yzo10Si5r97Y6sNjOdTPbDtvU7E2dVX0=",
         "ref": "refs/heads/main",
-        "rev": "a20d3574d07f9a7c5ab6b110d3cadb564ccdd6eb",
-        "revCount": 377,
+        "rev": "7d3e919a8cbf2896121271a21eb8c13e26b65b2c",
+        "revCount": 378,
         "type": "git",
         "url": "ssh://git@github.com/DavidDudson/overbridge"
       },
