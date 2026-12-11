@@ -35,6 +35,8 @@ in
     nil
     marksman
     taplo
+    typescript # tsserver, resolved by typescript-language-server
+    typescript-language-server # Claude Code typescript-lsp plugin
     vscode-langservers-extracted
     wgsl-analyzer # WGSL shader LSP
 
