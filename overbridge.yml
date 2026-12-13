@@ -9,5 +9,13 @@ commands:
   test: nix flake check
   format: nixfmt .
 
+# Agent commits skip .githooks/pre-commit; `run` lints every file the branch
+# changed once, before the agent push, instead of on every commit and again
+# after each check. HOOK_RANGE makes the hook read the branch diff, not the
+# index.
+pre-commit:
+  skip: true
+  run: env HOOK_RANGE={base}...HEAD .githooks/pre-commit
+
 # The top panel's editor button opens the workspace in Zed.
 ide: zed

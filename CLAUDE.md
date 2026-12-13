@@ -248,6 +248,13 @@ Notes:
 - `prettier --write` rewrites files, so re-run the build afterwards if a
   rewritten file feeds into the config
 
+### Agent commits and pushes
+
+overbridge skips the hook on agent commits and runs it once per push
+through `pre-commit.run` in `overbridge.yml` (`HOOK_RANGE` makes the hook
+read the branch diff instead of the index). Humans still get the hook on
+every commit. Run `overbridge check nix-home --pre-commit` to try it.
+
 ### Never use `--no-verify`
 
 If the hook fails, fix the cause. Bypassing it lands unformatted code
