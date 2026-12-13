@@ -1,13 +1,10 @@
 ---
 name: nixos-upgrade-summary
 description: >
-  Summarize a NixOS system upgrade. Diffs two system profile generations
-  (default: last two on /nix/var/nix/profiles), or parses output of
-  `nh os switch --upgrade` / `nixos-rebuild switch --upgrade`. Lists each
-  changed package with From → To version and a brief feature summary.
-  Use when user says "summarize my nixos upgrade", "what changed in this
-  switch", "explain the diff", "what's new in my last rebuild", or invokes
-  /nixos-upgrade-summary.
+  Summarize a NixOS upgrade: diff two system generations or parse
+  `nh os switch --upgrade` output, listing each changed package (From → To)
+  with a brief feature summary. Use for "summarize my nixos upgrade" or
+  "what changed in this switch".
 ---
 
 # nixos-upgrade-summary
