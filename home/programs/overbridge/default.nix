@@ -35,7 +35,10 @@ let
       # builds and leave most of the machine idle.
       check-queue = {
         max-load-percent = 200;
-        max-parallel = 8;
+        max-parallel = 12;
+        # Heavy checks (nx, tsc, test runners) were the head of the queue:
+        # 4 x 4096 MB heap fits the 62 GB machine; 3 more cores at 1 thread each.
+        heavy-max-parallel = 4;
         timeout-seconds = 1800;
         stall-seconds = 900;
         wait-seconds = 3600;
