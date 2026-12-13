@@ -1,11 +1,21 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-nix_files=$(git diff --cached --name-only --diff-filter=ACMR -- '*.nix')
-sh_files=$(git diff --cached --name-only --diff-filter=ACMR -- '*.sh')
-json_files=$(git diff --cached --name-only --diff-filter=ACMR -- '*.json')
-yaml_files=$(git diff --cached --name-only --diff-filter=ACMR -- '*.yml' '*.yaml')
-md_files=$(git diff --cached --name-only --diff-filter=ACMR -- '*.md')
+# Which files to check: the staged ones, or, with HOOK_RANGE set (overbridge's
+# `pre-commit.run`, once per agent push), every file in that git range.
+changed() {
+  if [ -n "${HOOK_RANGE:-}" ]; then
+    git diff "$HOOK_RANGE" --name-only --diff-filter=ACMR -- "$@"
+  else
+    git diff --cached --name-only --diff-filter=ACMR -- "$@"
+  fi
+}
+
+nix_files=$(changed '*.nix')
+sh_files=$(changed '*.sh')
+json_files=$(changed '*.json')
+yaml_files=$(changed '*.yml' '*.yaml')
+md_files=$(changed '*.md')
 
 if [ -z "$nix_files" ] && [ -z "$sh_files" ] && [ -z "$json_files" ] && [ -z "$yaml_files" ] && [ -z "$md_files" ]; then
   exit 0
