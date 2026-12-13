@@ -1,13 +1,10 @@
 ---
 name: upgrade-os
 description: >
-  Upgrade this NixOS machine end to end. Updates flake inputs (nixpkgs,
-  home-manager, and friends), re-checks every package override to see if
-  it is still needed, builds without activating, diagnoses failures,
-  audits the diff for breaking changes against the actual config, then
-  recommends `nh os boot` vs `nh os switch`. Use when the user says
-  "upgrade this machine", "upgrade my system", "update nixos", "bump the
-  flake", "upgrade home-manager", or invokes /upgrade-os.
+  Upgrade this NixOS machine end to end: update flake inputs, re-check
+  package overrides, build without activating, audit the diff for breaking
+  changes, then recommend `nh os boot` or `switch`. Use for "upgrade my
+  system" or "bump the flake".
 ---
 
 # upgrade-os
