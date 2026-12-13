@@ -76,6 +76,9 @@ let
       "humanizer@humanizer" = true;
       "overbridge@overbridge" = true;
       "overbridge-review@overbridge" = true;
+      # Off: the old ws plugin; its ws:ship-pr, ws:workspace and ws:workspace-admin
+      # skills duplicate the overbridge: ones and cost listing tokens every session.
+      "ws@ws" = false;
       # Off: duplicates of built-ins (/code-review, /simplify, gh via Bash) or
       # unused, and each lists its skills and agents in every session.
       "github@claude-plugins-official" = false;
