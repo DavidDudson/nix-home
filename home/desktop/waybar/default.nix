@@ -212,6 +212,8 @@ _:
           on-click = "pavucontrol";
           on-click-right = "pamixer -t";
           scroll-step = 1;
+          # Hard cap: scroll never raises volume above 100%.
+          max-volume = 100;
         };
 
         mpris = {
