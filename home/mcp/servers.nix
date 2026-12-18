@@ -108,6 +108,9 @@ let
   # Calendar, Docs) stay on claude.ai and out of Claude Code sessions.
   usageConfig = {
     model = "opusplan";
+    # Built-in Concise style: -29% output tokens vs default in the caveman audit,
+    # without per-prompt hook injection.
+    outputStyle = "Concise";
     # Compact at 300k tokens: 30% of the 1M window. settings.json takes tokens, not a percent.
     autoCompactWindow = 300000;
     env.ENABLE_CLAUDEAI_MCP_SERVERS = "false";
