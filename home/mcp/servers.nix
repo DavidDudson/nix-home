@@ -86,6 +86,9 @@ let
       "code-review@claude-plugins-official" = false;
       "code-simplifier@claude-plugins-official" = false;
       "feature-dev@claude-plugins-official" = false;
+      # Off: no invocations in 168 h of `overbridge history --by skills`.
+      "frontend-design@claude-plugins-official" = false;
+      "claude-md-management@claude-plugins-official" = false;
     };
   };
 
@@ -114,6 +117,22 @@ let
     # Compact at 300k tokens: 30% of the 1M window. settings.json takes tokens, not a percent.
     autoCompactWindow = 300000;
     env.ENABLE_CLAUDEAI_MCP_SERVERS = "false";
+    # Skill listing was ~6.8k tokens per session. Drop claude.ai account skills
+    # (anthropic-skills:*: docx, pdf, widgets, morning, ...) and the bundled
+    # skills with no invocations in 168 h. Kept: code-review (used by mob-review).
+    syncClaudeAiSkills = false;
+    skillOverrides = {
+      claude-api = "off";
+      init = "off";
+      keybindings-help = "off";
+      loop = "off";
+      plugin-authoring = "off";
+      run = "off";
+      schedule = "off";
+      security-review = "off";
+      simplify = "off";
+      update-config = "off";
+    };
   };
 
   # Top-level ~/.claude.json keys (besides mcpServers) that Nix owns.
