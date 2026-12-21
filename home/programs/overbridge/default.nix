@@ -1,6 +1,12 @@
-{ pkgs, ... }:
+{
+  lib,
+  pkgs,
+  overbridge,
+  ...
+}:
 
 let
+  ob = overbridge.packages.${pkgs.stdenv.hostPlatform.system};
   yaml = pkgs.formats.yaml { };
 
   config = {
@@ -106,8 +112,32 @@ let
   };
 in
 {
-  # Root config for overbridge workspaces (OVERBRIDGE_ROOT defaults to ~/workspaces).
-  home.file."workspaces/config.yml".source = yaml.generate "overbridge-config.yml" config;
+  home = {
+    # Multi-repo workspaces (github.com/DavidDudson/overbridge; `ws` is an alias),
+    # plus the native window `overbridge gui` opens (`ob-gui`, Linux only).
+    packages = [ ob.default ] ++ lib.optional (ob ? gui) ob.gui;
+
+    sessionVariables = {
+      OVERBRIDGE_MUX = "tmux";
+      # `overbridge` on PATH is a makeWrapper script, so overbridge's own lookup
+      # (the folder above the canonical binary that holds .claude-plugin) lands
+      # in a store path with no plugins. Name the package outright.
+      OVERBRIDGE_PACKAGE = "${ob.default}/share/overbridge";
+    };
+
+    # The GUI is off until `[gui] enabled` is true in repos.toml, which
+    # `overbridge repo add` also writes, so it cannot be a read-only store file.
+    # Append the table once and leave an existing [gui] (and its theme) alone.
+    activation.overbridgeGui = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+      repos="''${OVERBRIDGE_ROOT:-$HOME/workspaces}/repos.toml"
+      if [ -f "$repos" ] && ! ${pkgs.gnugrep}/bin/grep -q '^\[gui\]' "$repos"; then
+        printf '\n[gui]\nenabled = true\n' >> "$repos"
+      fi
+    '';
+
+    # Root config for overbridge workspaces (OVERBRIDGE_ROOT defaults to ~/workspaces).
+    file."workspaces/config.yml".source = yaml.generate "overbridge-config.yml" config;
+  };
 
   # Skill extensions kept in the dots; see ext/README.md.
   xdg.configFile."overbridge/skill-extensions".source = ./ext;
