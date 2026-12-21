@@ -173,6 +173,14 @@ let
         "Bash(overbridge pr-checks *)"
         "Bash(overbridge status *)"
         "Bash(overbridge whoami *)"
+        # Workspace agents reach these as native tools; the guard sends their CLI
+        # form back, so the read-only ones need their own entries.
+        "mcp__overbridge__gh_issues"
+        "mcp__overbridge__history"
+        "mcp__overbridge__pr_checks"
+        "mcp__overbridge__pr_status"
+        "mcp__overbridge__status"
+        "mcp__overbridge__whoami"
       ];
       deny = [
         "Bash(sudo *)"
