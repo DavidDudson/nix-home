@@ -34,18 +34,22 @@
       overbridge,
       ...
     }:
+    let
+      pinnedClaude =
+        system:
+        (import nixpkgs-claude {
+          inherit system;
+          config.allowUnfree = true;
+        }).claude-code.override
+          { manifest = nixpkgs.lib.importJSON ./pkgs/claude-code/manifest.zst.json; };
+    in
     {
       # Offline: the pinned release prints `unrecognized_model` for a model id
       # or alias it does not know, before it checks login.
       checks.x86_64-linux.claude-model =
         let
           pkgs = nixpkgs.legacyPackages.x86_64-linux;
-          claude =
-            (import nixpkgs-claude {
-              system = "x86_64-linux";
-              config.allowUnfree = true;
-            }).claude-code.override
-              { manifest = nixpkgs.lib.importJSON ./pkgs/claude-code/manifest.zst.json; };
+          claude = pinnedClaude "x86_64-linux";
         in
         pkgs.runCommand "claude-model-recognised" { } ''
           export HOME=$(mktemp -d)
@@ -67,12 +71,7 @@
           {
             nixpkgs.overlays = [
               (final: _prev: {
-                claude-code =
-                  (import nixpkgs-claude {
-                    inherit (final.stdenv.hostPlatform) system;
-                    config.allowUnfree = true;
-                  }).claude-code.override
-                    { manifest = nixpkgs.lib.importJSON ./pkgs/claude-code/manifest.zst.json; };
+                claude-code = pinnedClaude final.stdenv.hostPlatform.system;
               })
             ];
           }
