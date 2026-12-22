@@ -6,8 +6,9 @@
     # chromium and friends come from the binary cache. nixos-unstable-small
     # runs ahead of the cache and forced a from-source chromium build.
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    # claude-code only: nixos-unstable lags it by days, and /steward needs a
-    # recent release. Drop this input once nixos-unstable catches up.
+    # claude-code only: its package is reused, but the release manifest is ours
+    # (pkgs/claude-code), so the version never waits on nixpkgs. Refresh with
+    # pkgs/claude-code/update.sh.
     nixpkgs-claude.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
     home-manager = {
       url = "github:nix-community/home-manager";
@@ -43,13 +44,12 @@
           {
             nixpkgs.overlays = [
               (final: _prev: {
-                inherit
+                claude-code =
                   (import nixpkgs-claude {
                     inherit (final.stdenv.hostPlatform) system;
                     config.allowUnfree = true;
-                  })
-                  claude-code
-                  ;
+                  }).claude-code.override
+                    { manifest = nixpkgs.lib.importJSON ./pkgs/claude-code/manifest.zst.json; };
               })
             ];
           }
