@@ -107,7 +107,9 @@ let
     ];
   };
 
-  # Usage: Opus plans, Sonnet executes. claude.ai connectors (Gmail, Drive,
+  # Usage: Opus 5.6 plans, Sonnet 5.6 executes (opusplan). The alias env vars pin
+  # opus, sonnet and opusplan to the 5.6 ids, so a Claude Code bump cannot move them.
+  # claude.ai connectors (Gmail, Drive,
   # Calendar, Docs) stay on claude.ai and out of Claude Code sessions.
   usageConfig = {
     model = "opusplan";
@@ -116,7 +118,11 @@ let
     outputStyle = "Concise";
     # Compact at 300k tokens: 30% of the 1M window. settings.json takes tokens, not a percent.
     autoCompactWindow = 300000;
-    env.ENABLE_CLAUDEAI_MCP_SERVERS = "false";
+    env = {
+      ENABLE_CLAUDEAI_MCP_SERVERS = "false";
+      ANTHROPIC_DEFAULT_OPUS_MODEL = "claude-opus-5-6";
+      ANTHROPIC_DEFAULT_SONNET_MODEL = "claude-sonnet-5-6";
+    };
     # Skill listing was ~6.8k tokens per session. Drop claude.ai account skills
     # (anthropic-skills:*: docx, pdf, widgets, morning, ...) and the bundled
     # skills with no invocations in 168 h. Kept: code-review (used by mob-review).
