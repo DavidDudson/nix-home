@@ -34,7 +34,34 @@
       overbridge,
       ...
     }:
+    let
+      pinnedClaude =
+        system:
+        (import nixpkgs-claude {
+          inherit system;
+          config.allowUnfree = true;
+        }).claude-code.override
+          { manifest = nixpkgs.lib.importJSON ./pkgs/claude-code/manifest.zst.json; };
+    in
     {
+      # Offline: the pinned release prints `unrecognized_model` for a model id
+      # or alias it does not know, before it checks login.
+      checks.x86_64-linux.claude-model =
+        let
+          pkgs = nixpkgs.legacyPackages.x86_64-linux;
+          claude = pinnedClaude "x86_64-linux";
+        in
+        pkgs.runCommand "claude-model-recognised" { } ''
+          export HOME=$(mktemp -d)
+          result=$(${claude}/bin/claude --model ${import ./home/mcp/claude-model.nix} -p hi 2>&1 || true)
+          if echo "$result" | grep -q unrecognized_model; then
+            echo "pinned claude-code rejects the model setting:" >&2
+            echo "$result" >&2
+            exit 1
+          fi
+          touch $out
+        '';
+
       nixosConfigurations.DavidDudsonPC = nixpkgs.lib.nixosSystem {
         specialArgs = {
           inherit fenix;
@@ -44,12 +71,7 @@
           {
             nixpkgs.overlays = [
               (final: _prev: {
-                claude-code =
-                  (import nixpkgs-claude {
-                    inherit (final.stdenv.hostPlatform) system;
-                    config.allowUnfree = true;
-                  }).claude-code.override
-                    { manifest = nixpkgs.lib.importJSON ./pkgs/claude-code/manifest.zst.json; };
+                claude-code = pinnedClaude final.stdenv.hostPlatform.system;
               })
             ];
           }

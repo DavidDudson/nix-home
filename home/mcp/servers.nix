@@ -110,7 +110,7 @@ let
   # Usage: Opus plans, Sonnet executes. claude.ai connectors (Gmail, Drive,
   # Calendar, Docs) stay on claude.ai and out of Claude Code sessions.
   usageConfig = {
-    model = "opusplan";
+    model = import ./claude-model.nix;
     # Built-in Concise style: -29% output tokens vs default in the caveman audit,
     # without per-prompt hook injection.
     outputStyle = "Concise";
