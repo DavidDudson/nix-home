@@ -59,10 +59,11 @@ let
         # Refuse to remove a workspace holding commits that exist on no remote.
         # Scoped to HEAD: workspaces share one bare repo, so --branches would
         # include every other workspace's unpushed branches.
-        # `overbridge rm --force` overrides.
+        # A HEAD that GitHub holds as a PR head is safe even after the
+        # merged branch is deleted. `overbridge rm --force` overrides.
         pre-remove = ''
           unpushed=$(git log HEAD --not --remotes --oneline)
-          if [ -n "$unpushed" ]; then
+          if [ -n "$unpushed" ] && ! git ls-remote origin 'refs/pull/*/head' | grep -q "^$(git rev-parse HEAD)"; then
             echo "$OVERBRIDGE_REPO has unpushed commits:" >&2
             echo "$unpushed" >&2
             exit 1
