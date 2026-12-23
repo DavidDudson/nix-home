@@ -3,7 +3,10 @@
 {
   programs.gh = {
     enable = true;
-    extensions = [ pkgs.gh-stack ];
+    extensions = [
+      (pkgs.callPackage ../../pkgs/gh-pr-artifact { })
+      pkgs.gh-stack
+    ];
     # Git uses ssh; keep gh out of the credential chain.
     gitCredentialHelper.enable = false;
     settings.git_protocol = "https";
