@@ -15,9 +15,9 @@
     # Keep retrying until the machine is logged in and Funnel is approved.
     startLimitIntervalSec = 0;
     serviceConfig = {
-      # Foreground: the funnel lives and dies with this unit. Mounted at / so
-      # paths pass through untouched; the receiver 404s all but /webhook.
-      ExecStart = "${config.services.tailscale.package}/bin/tailscale funnel http://127.0.0.1:47821";
+      # Foreground: the funnel lives and dies with this unit. Only /webhook is
+      # published, so nothing else on that port is ever public.
+      ExecStart = "${config.services.tailscale.package}/bin/tailscale funnel --set-path=/webhook http://127.0.0.1:47821/webhook";
       Restart = "always";
       RestartSec = 30;
     };
