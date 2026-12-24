@@ -69,7 +69,6 @@ let
       path = overbridgeMarketplace;
     };
     enabledPlugins = {
-      "humanizer@humanizer" = false;
       "overbridge@overbridge" = true;
       "overbridge-review@overbridge" = true;
       # Off: the old ws plugin; its ws:ship-pr, ws:workspace and ws:workspace-admin
