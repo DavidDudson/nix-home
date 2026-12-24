@@ -23,3 +23,10 @@ if [ -n "$WALLHAVEN_API_KEY" ]; then
     printf '%s' "$WALLHAVEN_API_KEY" > "$SECRETS_DIR/wallhaven_api_key"
     chmod 600 "$SECRETS_DIR/wallhaven_api_key"
 fi
+
+# HMAC secret shared with GitHub's webhooks; obd reads this file. Kept out of
+# secrets.json so no shell exports it. A failed read keeps the cached copy.
+WEBHOOK_SECRET=$(op read "op://Private/Overbridge Webhook Secret/password" 2>/dev/null || echo "")
+if [ -n "$WEBHOOK_SECRET" ]; then
+    (umask 077 && printf '%s' "$WEBHOOK_SECRET" >"$SECRETS_DIR/overbridge_webhook_secret")
+fi

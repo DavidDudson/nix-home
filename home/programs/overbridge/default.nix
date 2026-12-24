@@ -1,4 +1,5 @@
 {
+  config,
   lib,
   pkgs,
   overbridge,
@@ -9,13 +10,23 @@ let
   ob = overbridge.packages.${pkgs.stdenv.hostPlatform.system};
   yaml = pkgs.formats.yaml { };
 
-  config = {
+  rootConfig = {
     version = 1;
 
     # @prs and @reviews only search these owners.
     github-orgs = [ "DavidDudson" ];
 
     skill-extensions = [ "~/.config/overbridge/skill-extensions" ];
+
+    # Push events, delivered by modules/services/overbridge-webhook.nix. The
+    # file is written by fetch-secrets.
+    watch.webhooks = {
+      enabled = true;
+      secret-command = [
+        "${pkgs.coreutils}/bin/cat"
+        "${config.home.homeDirectory}/.config/secrets/overbridge_webhook_secret"
+      ];
+    };
 
     # Applies to every workspace's Claude. Activation is for the user.
     guard.deny = [
@@ -141,7 +152,11 @@ in
     '';
 
     # Root config for overbridge workspaces (OVERBRIDGE_ROOT defaults to ~/workspaces).
-    file."workspaces/config.yml".source = yaml.generate "overbridge-config.yml" config;
+    file.".local/bin/overbridge-webhook-hooks" = {
+      source = ./webhook-hooks.sh;
+      executable = true;
+    };
+    file."workspaces/config.yml".source = yaml.generate "overbridge-config.yml" rootConfig;
   };
 
   # Skill extensions kept in the dots; see ext/README.md.

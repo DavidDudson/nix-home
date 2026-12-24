@@ -30,6 +30,7 @@
 
     # Services
     ./modules/services/services.nix
+    ./modules/services/overbridge-webhook.nix
 
     # Local AI (Ollama + OpenWebUI)
     ./modules/local-ai
