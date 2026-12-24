@@ -64,16 +64,12 @@ let
   # Plugins Nix guarantees. Merged into settings.json, so plugins installed at
   # runtime via /plugin survive; Claude Code fetches the marketplace on start.
   pluginsConfig = {
-    extraKnownMarketplaces.humanizer.source = {
-      source = "github";
-      repo = "blader/humanizer";
-    };
     extraKnownMarketplaces.overbridge.source = {
       source = "directory";
       path = overbridgeMarketplace;
     };
     enabledPlugins = {
-      "humanizer@humanizer" = true;
+      "humanizer@humanizer" = false;
       "overbridge@overbridge" = true;
       "overbridge-review@overbridge" = true;
       # Off: the old ws plugin; its ws:ship-pr, ws:workspace and ws:workspace-admin
@@ -97,11 +93,9 @@ let
   # `claude plugin marketplace add` source; plugin ids are `name@marketplace`.
   syncPluginsConfig = {
     marketplaces = {
-      humanizer = "blader/humanizer";
       overbridge = overbridgeMarketplace;
     };
     plugins = [
-      "humanizer@humanizer"
       "overbridge@overbridge"
       "overbridge-review@overbridge"
     ];
