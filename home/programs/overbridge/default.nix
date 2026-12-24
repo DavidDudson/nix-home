@@ -28,7 +28,11 @@ let
     # Per-repo dev shells beat the direnv default below.
     repos = {
       nix-home.shell = "nix develop -f shell.nix --command";
-      overbridge.shell = "nix develop --command";
+      overbridge = {
+        shell = "nix develop --command";
+        # /loop-item workspaces approve their own plans.
+        loop.approve = "auto";
+      };
     };
 
     defaults = {
