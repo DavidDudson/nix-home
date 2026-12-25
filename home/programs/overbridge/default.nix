@@ -43,6 +43,7 @@ let
         shell = "nix develop --command";
         # /loop-item workspaces approve their own plans.
         loop.approve = "auto";
+        agent.approvals.comments = false;
       };
     };
 
