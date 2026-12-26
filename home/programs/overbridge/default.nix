@@ -53,6 +53,11 @@ let
         # /loop-item workspaces approve their own plans.
         loop.approve = "auto";
         agent.approvals.comments = false;
+        check-scope.full-suite-recipes = [
+          "rs-test"
+          "rs-check"
+          "check"
+        ];
       };
     };
 
