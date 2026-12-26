@@ -28,6 +28,15 @@ let
       ];
     };
 
+    sandbox = {
+      web-ports = [
+        "47821"
+        "4200-4207"
+        "3000-3007"
+        "54329-54336"
+      ];
+    };
+
     # Applies to every workspace's Claude. Activation is for the user.
     guard.deny = [
       {
