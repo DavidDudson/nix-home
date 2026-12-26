@@ -29,7 +29,6 @@ let
     };
 
     sandbox = {
-      mode = "observe";
       web-ports = [
         "47821"
         "4200-4207"
