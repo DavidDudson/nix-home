@@ -18,6 +18,58 @@ let
 
     skill-extensions = [ "~/.config/overbridge/skill-extensions" ];
 
+    prices = {
+      claude-fable-5-1 = {
+        input = 10;
+        output = 50;
+        cache-write-5m = 12.5;
+        cache-write-1h = 20;
+        cache-read = 0.25;
+      };
+      claude-fable-5-2 = {
+        input = 8;
+        output = 40;
+        cache-write-5m = 10;
+        cache-write-1h = 16;
+        cache-read = 0.2;
+      };
+      claude-haiku-5-5 = {
+        input = 0.1;
+        output = 0.5;
+        cache-write-5m = 0.125;
+        cache-write-1h = 0.2;
+        cache-read = 0.01;
+      };
+      claude-opus-5-5 = {
+        input = 4;
+        output = 20;
+        cache-write-5m = 5;
+        cache-write-1h = 8;
+        cache-read = 0.2;
+      };
+      claude-opus-5-6 = {
+        input = 4;
+        output = 20;
+        cache-write-5m = 5;
+        cache-write-1h = 8;
+        cache-read = 0.2;
+      };
+      claude-sonnet-5-5 = {
+        input = 2;
+        output = 10;
+        cache-write-5m = 2.5;
+        cache-write-1h = 4;
+        cache-read = 0.1;
+      };
+      claude-sonnet-5-6 = {
+        input = 2;
+        output = 10;
+        cache-write-5m = 2.5;
+        cache-write-1h = 4;
+        cache-read = 0.1;
+      };
+    };
+
     # Push events, delivered by modules/services/overbridge-webhook.nix. The
     # file is written by fetch-secrets.
     watch = {
