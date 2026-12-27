@@ -2,7 +2,9 @@ _:
 
 {
   nixpkgs.overlays = [
+    # Temporary: drop each override once nixos-unstable builds the package without it.
     (_final: prev: {
+      # Tests cannot spawn their command in the sandbox: NixOS/nixpkgs#607475.
       nix-du = prev.nix-du.overrideAttrs { doCheck = false; };
 
       python314 = prev.python314.overrideAttrs (old: {
@@ -13,6 +15,7 @@ _:
 
       pythonPackagesExtensions = prev.pythonPackagesExtensions ++ [
         (_pyFinal: pyPrev: {
+          # pytest-xdist crashes with an INTERNALERROR while running these tests.
           chromadb = pyPrev.chromadb.overridePythonAttrs { doCheck = false; };
 
           opentelemetry-instrumentation-fastapi =
