@@ -97,11 +97,11 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1798330158,
-        "narHash": "sha256-3psAMl7PMEcLqOYpZrbxXPzM19z/PrsUFf/tZw0w4E0=",
+        "lastModified": 1798332426,
+        "narHash": "sha256-1nUdIN/hFQLM96jsQuOCBq4jJxCj3jhlcjj7S8GsL+g=",
         "ref": "refs/heads/main",
-        "rev": "ccf56aa4ed80745922c177c123b57031dd3937a0",
-        "revCount": 1737,
+        "rev": "c38c00cc5de481c9343237cddded76e61a1764ac",
+        "revCount": 1740,
         "type": "git",
         "url": "ssh://git@github.com/DavidDudson/overbridge"
       },
