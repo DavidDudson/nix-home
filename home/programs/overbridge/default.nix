@@ -34,6 +34,7 @@ let
 
     agent-gate.max-running = 10;
     armada.max-parallel = 6;
+    max-workspaces = "off";
 
     sandbox = {
       web-ports = [
