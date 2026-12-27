@@ -20,13 +20,20 @@ let
 
     # Push events, delivered by modules/services/overbridge-webhook.nix. The
     # file is written by fetch-secrets.
-    watch.webhooks = {
-      enabled = true;
-      secret-command = [
-        "${pkgs.coreutils}/bin/cat"
-        "${config.home.homeDirectory}/.config/secrets/overbridge_webhook_secret"
-      ];
+    watch = {
+      nudge-thaw = true;
+
+      webhooks = {
+        enabled = true;
+        secret-command = [
+          "${pkgs.coreutils}/bin/cat"
+          "${config.home.homeDirectory}/.config/secrets/overbridge_webhook_secret"
+        ];
+      };
     };
+
+    agent-gate.max-running = 10;
+    armada.max-parallel = 6;
 
     sandbox = {
       web-ports = [
@@ -71,6 +78,7 @@ let
       # builds and leave most of the machine idle.
       check-queue = {
         max-load-percent = 200;
+        max-cpu-percent = 90;
         max-parallel = 12;
         # Heavy checks (nx, tsc, test runners) were the head of the queue:
         # 4 x 4096 MB heap fits the 62 GB machine; 3 more cores at 1 thread each.

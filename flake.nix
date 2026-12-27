@@ -28,6 +28,7 @@
   outputs =
     {
       nixpkgs,
+      self,
       nixpkgs-claude,
       home-manager,
       fenix,
@@ -61,6 +62,8 @@
           fi
           touch $out
         '';
+
+      checks.x86_64-linux.system = self.nixosConfigurations.DavidDudsonPC.config.system.build.toplevel;
 
       nixosConfigurations.DavidDudsonPC = nixpkgs.lib.nixosSystem {
         specialArgs = {
