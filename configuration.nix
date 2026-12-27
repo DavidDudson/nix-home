@@ -14,6 +14,7 @@
     ./modules/system/nix.nix
     ./modules/system/users.nix
     ./modules/system/nix-ld.nix
+    ./modules/system/package-fixes.nix
 
     # Programs
     ./modules/programs/development.nix
