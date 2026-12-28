@@ -45,6 +45,7 @@ in
     fenixPkgs.rust-analyzer
     clang
     llvmPackages.bintools
+    sccache
 
     # Cargo Tools
     cargo-audit # Security vulnerability checker
