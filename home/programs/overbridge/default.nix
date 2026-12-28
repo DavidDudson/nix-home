@@ -287,6 +287,7 @@ let
         timeout-seconds = 1800;
         stall-seconds = 900;
         wait-seconds = 3600;
+        sccache = true;
       };
 
       # Sidebar hint only; nothing is iceboxed automatically.

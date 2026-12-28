@@ -45,6 +45,7 @@ in
     fenixPkgs.rust-analyzer
     clang
     llvmPackages.bintools
+    sccache
 
     # Cargo Tools
     cargo-audit # Security vulnerability checker
@@ -91,5 +92,6 @@ in
 
   environment.sessionVariables = {
     LIBCLANG_PATH = "${pkgs.llvmPackages_latest.libclang.lib}/lib";
+    SCCACHE_CACHE_SIZE = "40G";
   };
 }
