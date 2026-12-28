@@ -371,4 +371,8 @@ in
 
   # Skill extensions kept in the dots; see ext/README.md.
   xdg.configFile."overbridge/skill-extensions".source = ./ext;
+  xdg.configFile."sccache/config".text = ''
+    [cache.disk]
+    size = 42949672960
+  '';
 }
