@@ -95,6 +95,154 @@ let
         "3000-3007"
         "54329-54336"
       ];
+      rules = [
+        {
+          id = "git-remote";
+          kind = "net";
+          match = [
+            "git-remote"
+          ];
+          action = "allow";
+        }
+        {
+          id = "gh-through-ob";
+          kind = "exec";
+          match = [
+            "gh"
+          ];
+          action = "prompt";
+          reason = "use overbridge gh";
+        }
+        {
+          id = "crates";
+          kind = "net";
+          match = [
+            "crates.io"
+            "index.crates.io"
+            "static.crates.io"
+          ];
+          action = "allow";
+        }
+        {
+          id = "docs";
+          kind = "net";
+          match = [
+            "doc.rust-lang.org"
+            "docs.rs"
+            "docs.github.com"
+            "code.claude.com"
+            "platform.claude.com"
+            "web-search"
+          ];
+          action = "allow";
+        }
+        {
+          id = "files";
+          kind = "exec";
+          match = [
+            "cp"
+            "mv"
+            "mkdir"
+            "rmdir"
+            "touch"
+            "mktemp"
+            "chmod"
+            "cmp"
+            "readlink"
+            "du"
+          ];
+          action = "allow";
+        }
+        {
+          id = "inspect";
+          kind = "exec";
+          match = [
+            "ps"
+            "pgrep"
+            "uptime"
+            "nproc"
+            "free"
+          ];
+          action = "allow";
+        }
+        {
+          id = "dev-tools";
+          kind = "exec";
+          match = [
+            "rustfmt"
+            "taplo"
+            "nixfmt"
+            "deadnix"
+            "statix"
+            "magick"
+          ];
+          action = "allow";
+        }
+        {
+          id = "dep-sources";
+          kind = "fs";
+          match = [
+            "~/.cargo/registry/src"
+            "~/.cargo/git/checkouts"
+          ];
+          action = "allow";
+        }
+        {
+          id = "tool-results";
+          kind = "fs";
+          match = [
+            "~/.claude/projects/-home-ddudson-workspaces-*/tool-results/*"
+          ];
+          action = "allow";
+        }
+        {
+          id = "loadavg";
+          kind = "fs";
+          match = [
+            "/proc/loadavg"
+          ];
+          action = "allow";
+        }
+        {
+          id = "artifacts-read";
+          kind = "tool";
+          match = [
+            "mcp__claude-artifacts__guide"
+            "mcp__claude-artifacts__describe_type"
+            "mcp__claude-artifacts__list_artifacts"
+            "mcp__claude-artifacts__read_artifact"
+            "mcp__claude-artifacts__get_artifact"
+            "mcp__claude-artifacts__list_files"
+            "mcp__claude-artifacts__read_file"
+            "mcp__plugin_claude-platform_docs__*"
+          ];
+          action = "allow";
+        }
+        {
+          id = "artifacts-publish";
+          kind = "tool";
+          match = [
+            "mcp__claude-artifacts__publish_files"
+            "mcp__claude-artifacts__publish_version"
+            "mcp__claude-artifacts__create_from_type"
+            "mcp__claude-artifacts__upload_asset"
+            "mcp__claude-artifacts__edit_version"
+          ];
+          action = "allow";
+        }
+        {
+          id = "desktop-input";
+          kind = "exec";
+          match = [
+            "wtype"
+            "xdotool"
+            "ydotool"
+            "pkill"
+          ];
+          action = "block";
+          reason = "types into the desktop or kills other agents' processes";
+        }
+      ];
     };
 
     # Applies to every workspace's Claude. Activation is for the user.
