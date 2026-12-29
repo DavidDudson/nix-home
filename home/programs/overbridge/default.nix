@@ -85,6 +85,16 @@ let
     };
 
     agent-gate.max-running = 10;
+    warm.repos = {
+      pioneer = [
+        "bun install --frozen-lockfile"
+        "bun nx run-many -t build typecheck"
+      ];
+      analysis = [
+        "corepack pnpm install --frozen-lockfile"
+        "corepack pnpm nx run-many -t build -p 'tag:type:lib'"
+      ];
+    };
     armada.max-parallel = 6;
     max-workspaces = "off";
 
@@ -345,6 +355,7 @@ in
 
     sessionVariables = {
       OVERBRIDGE_MUX = "tmux";
+      OVERBRIDGE_NEXT = "1";
       # `overbridge` on PATH is a makeWrapper script, so overbridge's own lookup
       # (the folder above the canonical binary that holds .claude-plugin) lands
       # in a store path with no plugins. Name the package outright.
