@@ -291,9 +291,8 @@ let
         max-load-percent = 200;
         max-cpu-percent = 90;
         max-parallel = 12;
-        # Heavy checks (nx, tsc, test runners) were the head of the queue:
-        # 4 x 4096 MB heap fits the 62 GB machine; 3 more cores at 1 thread each.
-        heavy-max-parallel = 4;
+        heavy-max-parallel = 6;
+        heavy-memory-floor-mb = 8192;
         timeout-seconds = 1800;
         stall-seconds = 900;
         wait-seconds = 3600;
