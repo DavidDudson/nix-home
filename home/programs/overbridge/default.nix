@@ -255,6 +255,8 @@ let
       ];
     };
 
+    guard.lone-poll = "refuse";
+
     # Applies to every workspace's Claude. Activation is for the user.
     guard.deny = [
       {
